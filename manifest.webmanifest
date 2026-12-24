@@ -1,15 +1,21 @@
 {
-  "name": "Intestino – Diario & Benessere",
-  "short_name": "Intestino",
-  "description": "Diario personale per monitorare intestino, sintomi e benessere.",
+  "name": "Intestino — Diario & Benessere",
+  "short_name": "Diario Intestino",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
   "background_color": "#f1f5f1",
-  "theme_color": "#123d32",
+  "theme_color": "#174d3d",
   "icons": [
-    {"src":"./icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
-    {"src":"./icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
   ]
 }
