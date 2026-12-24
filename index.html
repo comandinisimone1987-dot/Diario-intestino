@@ -29,7 +29,7 @@ textarea{min-height:75px;resize:vertical}input[type=range]{padding:0;accent-colo
 .rangehead{display:flex;justify-content:space-between;align-items:center;font-size:13px}.rangehead strong{color:var(--green);font-size:18px}
 .metric{background:#f4f8f4;border-radius:15px;padding:13px}.metric b{font-size:25px;display:block}.metric span{font-size:11px;color:var(--muted)}
 .stool-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.stool{border:1px solid #dfe8df;background:#fbfdfb;border-radius:14px;padding:7px 4px 9px;text-align:center;color:var(--ink);min-width:0}.stool.selected{border:2px solid #27845e;background:#e9f5ed;box-shadow:0 4px 12px #287d5220}.stool svg{width:100%;height:62px;display:block}.stool b{display:block;font-size:17px}.stool small{display:block;font-size:9px;color:var(--muted);line-height:1.2;min-height:22px}
-.avatarbox{background:linear-gradient(145deg,#eff7f0,#fbfdfb);border:1px solid #dfeae1;border-radius:18px;padding:10px;margin-top:12px}.avatarbox svg{width:100%;height:190px;display:block}.avatar-caption{text-align:center;font-size:12px;color:#527060;font-weight:750;margin:0 0 3px}
+.avatarbox{background:linear-gradient(145deg,#eff7f0,#fbfdfb);border:1px solid #dfeae1;border-radius:18px;padding:10px;margin-top:12px}.avatarbox img{width:100%;height:225px;display:block;object-fit:contain;border-radius:12px}.avatar-caption{text-align:center;font-size:12px;color:#527060;font-weight:750;margin:0 0 3px}
 .item{border:1px solid var(--line);border-radius:13px;padding:12px;margin-top:9px;display:flex;justify-content:space-between;gap:12px;align-items:center;background:#fcfefc}.item b{font-size:13px}.tag{font-size:10px;background:#edf5ee;color:#3e7458;padding:5px 8px;border-radius:20px;white-space:nowrap}
 .note{background:#fff8e9;border:1px solid #f1e2bd;color:#73562d;padding:12px;border-radius:13px;font-size:12px;line-height:1.5}
 footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
@@ -42,16 +42,16 @@ footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
 </div></header>
 <div class="wrap">
 <nav id="nav">
- <button data-tab="stool" class="active">🚽 Evacuazione</button>
+ <button data-tab="stool">🚽 Evacuazione</button>
  <button data-tab="meal">🥗 Pasti</button>
  <button data-tab="symptoms">🌱 Sintomi</button>
  <button data-tab="day">☀️ Giornata</button>
  <button data-tab="history">📚 Storico</button>
  <button data-tab="settings">⚙️ Impostazioni</button>
- <button data-tab="overview" class="overview">📊 Panoramica</button>
+ <button data-tab="overview" class="overview active">📊 Panoramica</button>
 </nav>
 <main>
-<section id="stool" class="panel active">
+<section id="stool" class="panel">
  <div class="card"><div class="eyebrow">Registra un episodio</div><h2>Evacuazione</h2><p class="muted">Seleziona la data, l'ora e il tipo che descrive meglio ciò che hai osservato.</p>
  <div class="row"><div><label>Data</label><input id="stDate" type="date"></div><div><label>Ora</label><input id="stTime" type="time"></div></div>
  <label>Scala di Bristol — tocca il disegno più simile</label><div class="stool-grid" id="bristol"></div>
@@ -70,23 +70,8 @@ footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
  <div class="card"><div class="eyebrow">Come ti senti?</div><h2>Sintomi intestinali</h2><p class="muted">Registra l'intensità percepita in questo momento. Il personaggio cambia insieme al livello di gonfiore.</p>
  <div class="rangehead"><label for="bloat" style="margin:13px 0 6px">Gonfiore addominale</label><strong id="bloatVal">0/10</strong></div><input id="bloat" type="range" min="0" max="10" value="0">
  <div class="avatarbox"><div class="avatar-caption" id="avatarCaption">Pancia tranquilla</div>
- <svg viewBox="0 0 320 205" role="img" aria-label="Personaggio cartoon che cambia con il livello di gonfiore">
-  <ellipse cx="160" cy="190" rx="93" ry="9" fill="#dce9df"/>
-  <path d="M111 37 Q160 17 209 37 L232 74 L219 142 L101 142 L88 74Z" fill="#f3c6a5" stroke="#9e684d" stroke-width="2"/>
-  <path d="M126 41 Q160 30 194 41 L210 68 L194 93 L126 93 L110 68Z" fill="#d18d65"/>
-  <path d="M117 77 Q93 82 88 118 L80 159 Q79 171 91 172 L111 168 L125 111Z" fill="#e9b18f" stroke="#9e684d" stroke-width="2"/>
-  <path d="M203 77 Q227 82 232 118 L240 159 Q241 171 229 172 L209 168 L195 111Z" fill="#e9b18f" stroke="#9e684d" stroke-width="2"/>
-  <path id="shirt" d="M117 75 Q160 60 203 75 L218 137 Q160 150 102 137Z" fill="#245b78" stroke="#17465e" stroke-width="2"/>
-  <path id="belly" d="M119 103 Q160 95 201 103 Q209 126 201 143 Q160 153 119 143 Q111 126 119 103Z" fill="#f0bd9b" opacity=".92"/>
-  <path d="M127 33 Q130 8 160 9 Q190 8 193 33 L190 57 Q160 76 130 57Z" fill="#e9b18f" stroke="#9e684d" stroke-width="2"/>
-  <path d="M130 42 Q132 57 143 63 Q160 73 177 63 Q189 56 190 42 Q183 52 176 53 Q160 61 144 53 Q136 51 130 42Z" fill="#a9633e"/>
-  <path d="M130 30 Q137 3 165 8 Q188 10 192 30 L181 23 Q159 30 138 23Z" fill="#b9784b"/>
-  <path d="M143 39 Q148 42 154 39 M168 39 Q173 42 178 39" fill="none" stroke="#684735" stroke-width="2.4" stroke-linecap="round"/>
-  <path d="M160 42 L157 49 L162 50" fill="none" stroke="#b77c60" stroke-width="1.8" stroke-linecap="round"/>
-  <path d="M150 54 Q160 59 171 54" fill="none" stroke="#754232" stroke-width="2.5" stroke-linecap="round"/>
-  <path d="M146 143 L141 185 L157 185 L160 149 L164 185 L181 185 L175 143" fill="#e8b18d" stroke="#9e684d" stroke-width="2"/>
-  <path d="M137 185 L159 185 L159 194 L131 194 Q129 189 137 185 M164 185 L185 185 L191 194 L164 194Z" fill="#334b45"/>
- </svg></div>
+ <img id="avatarImage" src="./avatar-1.jpg" alt="Il tuo personaggio cartoon, con la pancia che cambia in base al gonfiore" />
+ </div>
  <div class="row"><div><div class="rangehead"><label for="gas">Gas intestinale</label><strong id="gasVal">0/10</strong></div><input id="gas" type="range" min="0" max="10" value="0"></div><div><div class="rangehead"><label for="pain">Dolore / crampi</label><strong id="painVal">0/10</strong></div><input id="pain" type="range" min="0" max="10" value="0"></div></div>
  <div><div class="rangehead"><label for="reflux">Reflusso</label><strong id="refluxVal">0/10</strong></div><input id="reflux" type="range" min="0" max="10" value="0"></div>
  <label>Note sui sintomi</label><textarea id="symNote" placeholder="Quando sono comparsi? Cosa stavi facendo?"></textarea><button class="btn" id="saveSymptoms">Salva sintomi</button></div>
@@ -101,7 +86,7 @@ footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
 <section id="history" class="panel"><div class="card"><div class="eyebrow">Le tue registrazioni</div><h2>Storico</h2><p class="muted">Tutte le registrazioni, dalla più recente.</p><div id="historyList"></div></div></section>
 <section id="settings" class="panel"><div class="card"><div class="eyebrow">Personalizza il diario</div><h2>Impostazioni</h2><label>Data di inizio monitoraggio</label><input id="startDate" type="date"><p class="muted">Il monitoraggio non ha una durata prestabilita: puoi continuare per settimane o mesi, senza perdere lo storico.</p><button class="btn secondary" id="saveSettings">Salva impostazioni</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
  <h3>Backup dei dati</h3><p class="muted">Esporta periodicamente un backup JSON e conservalo. Le registrazioni restano su questo browser e dispositivo.</p><button class="btn secondary" id="exportJson">Esporta backup JSON</button><button class="btn secondary" id="exportCsv">Esporta tabella CSV</button><label>Ripristina da backup JSON</label><input id="importFile" type="file" accept="application/json"><button class="btn secondary" id="importJson">Importa backup</button><button class="btn danger" id="clearData">Cancella tutti i dati</button></div></section>
-<section id="overview" class="panel"><div class="card"><div class="eyebrow">Il tuo percorso</div><h2>Panoramica</h2><p class="muted" id="periodText">Riepilogo dall'inizio del monitoraggio.</p><div class="grid" id="metrics"></div></div><div class="card"><h3>Ultime registrazioni</h3><div id="recent"></div></div><div class="card"><h3>Un promemoria</h3><p class="muted">Il diario aiuta a osservare l'andamento e a condividere informazioni precise con il medico; non sostituisce una valutazione clinica.</p></div></section>
+<section id="overview" class="panel active"><div class="card"><div class="eyebrow">Il tuo percorso</div><h2>Panoramica</h2><p class="muted" id="periodText">Riepilogo dall'inizio del monitoraggio.</p><div class="grid" id="metrics"></div></div><div class="card"><h3>Ultime registrazioni</h3><div id="recent"></div></div><div class="card"><h3>Un promemoria</h3><p class="muted">Il diario aiuta a osservare l'andamento e a condividere informazioni precise con il medico; non sostituisce una valutazione clinica.</p></div></section>
 </main><footer>Intestino & Benessere · I tuoi dati restano sul dispositivo</footer>
 </div>
 <script>
@@ -109,18 +94,7 @@ const $=id=>document.getElementById(id);
 const today=()=>new Date().toISOString().slice(0,10);
 const nowTime=()=>new Date().toTimeString().slice(0,5);
 const KEY='intestino_diario_v3';
-let db=JSON.parse(localStorage.getItem(KEY)||'null');
-if(!db) db={stools:[],meals:[],symptoms:[],days:[],settings:{startDate:''}};
-/* Migrazione automatica delle registrazioni della versione precedente */
-if(!Array.isArray(db.stools)){
- const old=db, migrated={stools:[],meals:[],symptoms:[],days:[],settings:{startDate:old.start||today(),product:old.product||''}};
- (old.entries||[]).forEach(e=>{
-  if(e.type==='Evacuazione') migrated.stools.push({id:e.id,date:e.date,time:e.time,bristol:Number(e.bristol||4),urgency:e.urgency,cramps:e.cramps,incomplete:(e.flags||[]).includes('Incompleto'),mucus:(e.flags||[]).includes('Muco'),blood:(e.flags||[]).includes('Sangue'),note:e.notes||''});
-  else if(e.type==='Pasto') migrated.meals.push({id:e.id,date:e.date,time:e.time,type:e.mealType||'Pasto',text:e.text||'',portion:e.portion||'Normale',note:e.notes||'',photo:''});
-  else if(e.type==='Sintomi') migrated.symptoms.push({id:e.id,date:e.date,bloat:Number(e.values?.bloat||0),gas:Number(e.gas||0),pain:Number(e.values?.pain||0),reflux:Number(e.values?.reflux||0),note:e.notes||''});
- });
- db=migrated; localStorage.setItem(KEY,JSON.stringify(db));
-}
+let db=JSON.parse(localStorage.getItem(KEY)||'{"stools":[],"meals":[],"symptoms":[],"days":[],"settings":{"startDate":""}}');
 if(!db.settings)db.settings={startDate:''};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
@@ -143,7 +117,7 @@ let selectedBristol=4;
 function renderBristol(){ $('bristol').innerHTML=Array.from({length:7},(_,i)=>i+1).map(n=>`<button class="stool ${n===selectedBristol?'selected':''}" data-bristol="${n}">${stoolSVG(n)}<b>${n}</b><small>${stoolNames[n-1]}</small></button>`).join('');}
 renderBristol();
 $('bristol').addEventListener('click',e=>{const b=e.target.closest('[data-bristol]');if(!b)return;selectedBristol=+b.dataset.bristol;renderBristol()});
-function avatar(){const v=+$('bloat').value;const widths=[30,31,34,37,41,46,51,56,61,66,70];const w=widths[v];const belly=$('belly');belly.setAttribute('d',`M${160-w} 103 Q160 94 ${160+w} 103 Q${165+w} 127 ${160+w-2} 144 Q160 154 ${160-w+2} 144 Q${155-w} 127 ${160-w} 103Z`);$('bloatVal').textContent=v+'/10';$('avatarCaption').textContent=v<=2?'Pancia tranquilla':v<=4?'Un po’ di gonfiore':v<=7?'Gonfiore moderato':'Gonfiore intenso';}
+function avatar(){const v=+$('bloat').value;const level=v<=2?1:v<=4?2:v<=7?3:4;$('avatarImage').src='./avatar-'+level+'.jpg';$('bloatVal').textContent=v+'/10';$('avatarCaption').textContent=v<=2?'Pancia tranquilla':v<=4?'Un po’ di gonfiore':v<=7?'Gonfiore moderato':'Gonfiore intenso';}
 function bindRange(id){$(id).addEventListener('input',()=>$(id+'Val').textContent=$(id).value+'/10')}
 ['bloat','gas','pain','reflux','stress','sleep'].forEach(bindRange);$('bloat').addEventListener('input',avatar);avatar();
 function add(arr,obj){db[arr].unshift({id:uid(),...obj,created:new Date().toISOString()});save();renderHistory();renderOverview();alert('Registrazione salvata!')}
@@ -164,6 +138,9 @@ $('importJson').onclick=()=>{const f=$('importFile').files[0];if(!f)return alert
 $('clearData').onclick=()=>{if(confirm('Vuoi cancellare tutte le registrazioni? Esporta prima un backup se vuoi conservarle.')){db={stools:[],meals:[],symptoms:[],days:[],settings:{startDate:today()}};save();renderHistory();renderOverview();setDefaults()}};
 $('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='history')renderHistory();if(b.dataset.tab==='overview')renderOverview()});
 renderHistory();renderOverview();
+// All'apertura si parte sempre dalla Panoramica, lasciata in fondo al menu come richiesto.
+document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='overview'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='overview'));
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
