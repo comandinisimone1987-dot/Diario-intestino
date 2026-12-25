@@ -1,8 +1,8 @@
-const CACHE='intestino-diario-v13';
+const CACHE='intestino-diario-v15';
 const ASSETS=[
   './','./index.html','./manifest.webmanifest',
   './icon-192.png','./icon-512.png','./apple-touch-icon.png',
-  './avatar-1.jpg?v=13','./avatar-2.jpg?v=13','./avatar-3.jpg?v=13','./avatar-4.jpg?v=13'
+  './avatar-1.jpg?v=15','./avatar-2.jpg?v=15','./avatar-3.jpg?v=15','./avatar-4.jpg?v=15'
 ];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting()));
