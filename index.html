@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Diario Intestino">
-<link rel="manifest" href="./manifest.webmanifest?v=12">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=12">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=12">
+<link rel="manifest" href="./manifest.webmanifest?v=13">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=13">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=13">
 <title>Intestino — Diario & Benessere</title>
 <style>
 :root{--bg:#f1f5f1;--card:#fff;--ink:#172b25;--muted:#718078;--line:#e2ebe4;--green:#176b53;--green2:#e5f3eb;--orange:#b96b35;--red:#b94b4b;--shadow:0 10px 28px rgba(24,62,47,.075)}
@@ -46,8 +46,6 @@ footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
 <nav id="nav">
  <button data-tab="stool">🚽 Evacuazione</button>
  <button data-tab="meal">🥗 Pasti</button>
- <button data-tab="symptoms">🌱 Sintomi</button>
- <button data-tab="day">☀️ Giornata</button>
  <button data-tab="history">📚 Storico</button>
  <button data-tab="settings">⚙️ Impostazioni</button>
  <button data-tab="overview" class="overview active">📊 Panoramica</button>
@@ -59,6 +57,10 @@ footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
  <label>Scala di Bristol — tocca il disegno più simile</label><div class="stool-grid" id="bristol"></div>
  <div class="row"><div><label>Urgenza</label><select id="urgency"><option value="0">Nessuna</option><option value="1">Lieve</option><option value="2">Moderata</option><option value="3">Forte</option></select></div><div><label>Crampi</label><select id="cramps"><option value="0">Assenti</option><option value="1">Lievi</option><option value="2">Moderati</option><option value="3">Forti</option></select></div></div>
  <div class="chips" style="margin-top:12px"><label style="width:100%;margin:0 0 2px">Altri dettagli</label><label class="chip"><input type="checkbox" id="incomplete" style="width:auto;min-height:0"> Sensazione di incompleto</label><label class="chip"><input type="checkbox" id="mucus" style="width:auto;min-height:0"> Muco</label><label class="chip"><input type="checkbox" id="blood" style="width:auto;min-height:0"> Sangue</label></div>
+ <div class="card" style="background:#f7faf7;margin-top:14px"><h3>Sintomi associati a questa evacuazione</h3>
+ <div class="rangehead"><label for="stBloat">Gonfiore</label><strong id="stBloatVal">0/10</strong></div><input id="stBloat" type="range" min="0" max="10" value="0">
+ <div class="row"><div><div class="rangehead"><label for="stGas">Gas</label><strong id="stGasVal">0/10</strong></div><input id="stGas" type="range" min="0" max="10" value="0"></div><div><div class="rangehead"><label for="stPain">Dolore</label><strong id="stPainVal">0/10</strong></div><input id="stPain" type="range" min="0" max="10" value="0"></div></div>
+ <div class="rangehead"><label for="stReflux">Reflusso</label><strong id="stRefluxVal">0/10</strong></div><input id="stReflux" type="range" min="0" max="10" value="0"></div>
  <label>Note</label><textarea id="stNote" placeholder="Eventuali osservazioni..."></textarea><button class="btn" id="saveStool">Salva evacuazione</button></div>
 </section>
 <section id="meal" class="panel">
@@ -66,41 +68,37 @@ footer{text-align:center;color:#8a9690;font-size:11px;padding:18px}
  <label>Tipo di pasto</label><select id="mealType"><option>Colazione</option><option>Spuntino</option><option>Pranzo</option><option>Merenda</option><option>Cena</option><option>Bevande</option></select>
  <label>Cosa hai mangiato o bevuto?</label><textarea id="mealText" placeholder="Alimenti, bevande, ingredienti..."></textarea>
  <div class="row"><div><label>Quantità</label><select id="portion"><option>Piccola</option><option selected>Normale</option><option>Abbondante</option></select></div><div><label>Foto (facoltativa)</label><input id="mealPhoto" type="file" accept="image/*"></div></div>
- <label>Note</label><textarea id="mealNote" placeholder="Come ti sei sentito dopo il pasto?"></textarea><button class="btn" id="saveMeal">Salva pasto</button></div>
-</section>
-<section id="symptoms" class="panel">
- <div class="card"><div class="eyebrow">Come ti senti?</div><h2>Sintomi intestinali</h2><p class="muted">Registra l'intensità percepita in questo momento. Il personaggio cambia insieme al livello di gonfiore.</p>
- <div class="rangehead"><label for="bloat" style="margin:13px 0 6px">Gonfiore addominale</label><strong id="bloatVal">0/10</strong></div><input id="bloat" type="range" min="0" max="10" value="0">
- <div class="avatarbox"><div class="avatar-caption" id="avatarCaption">Pancia tranquilla</div>
- <img id="avatarImage" src="./avatar-1.jpg" alt="Il tuo personaggio cartoon, con la pancia che cambia in base al gonfiore" />
- </div>
- <div class="row"><div><div class="rangehead"><label for="gas">Gas intestinale</label><strong id="gasVal">0/10</strong></div><input id="gas" type="range" min="0" max="10" value="0"></div><div><div class="rangehead"><label for="pain">Dolore / crampi</label><strong id="painVal">0/10</strong></div><input id="pain" type="range" min="0" max="10" value="0"></div></div>
- <div><div class="rangehead"><label for="reflux">Reflusso</label><strong id="refluxVal">0/10</strong></div><input id="reflux" type="range" min="0" max="10" value="0"></div>
- <label>Note sui sintomi</label><textarea id="symNote" placeholder="Quando sono comparsi? Cosa stavi facendo?"></textarea><button class="btn" id="saveSymptoms">Salva sintomi</button></div>
-</section>
-<section id="day" class="panel">
- <div class="card"><div class="eyebrow">Riepilogo quotidiano</div><h2>Com'è andata oggi?</h2><label>Data</label><input id="dayDate" type="date">
- <div class="rangehead"><label for="stress">Stress</label><strong id="stressVal">5/10</strong></div><input id="stress" type="range" min="0" max="10" value="5">
- <div class="rangehead"><label for="sleep">Qualità del sonno</label><strong id="sleepVal">5/10</strong></div><input id="sleep" type="range" min="0" max="10" value="5">
- <label>Kijimea assunto oggi?</label><select id="kijimea"><option value="no">No</option><option value="si">Sì</option></select><label>Dose / note sul prodotto</label><input id="dose" placeholder="Es. 2 capsule, secondo etichetta">
- <label>Altre note della giornata</label><textarea id="dayNote" placeholder="Attività, lavoro, relax, eventi particolari..."></textarea><button class="btn" id="saveDay">Salva giornata</button></div>
+ <div class="card" style="background:#f7faf7;margin-top:14px"><h3>Sintomi dopo questo pasto</h3><p class="muted">Se non hai ancora notato sintomi, lascia i valori a zero. Puoi registrare una nuova osservazione più tardi.</p>
+ <div class="rangehead"><label for="meBloat">Gonfiore</label><strong id="meBloatVal">0/10</strong></div><input id="meBloat" type="range" min="0" max="10" value="0">
+ <div class="row"><div><div class="rangehead"><label for="meGas">Gas</label><strong id="meGasVal">0/10</strong></div><input id="meGas" type="range" min="0" max="10" value="0"></div><div><div class="rangehead"><label for="mePain">Dolore</label><strong id="mePainVal">0/10</strong></div><input id="mePain" type="range" min="0" max="10" value="0"></div></div>
+ <div class="rangehead"><label for="meReflux">Reflusso</label><strong id="meRefluxVal">0/10</strong></div><input id="meReflux" type="range" min="0" max="10" value="0"></div>
+ <label>Note</label><textarea id="mealNote" placeholder="Altre osservazioni sul pasto..."></textarea><button class="btn" id="saveMeal">Salva pasto</button></div>
 </section>
 <section id="history" class="panel"><div class="card"><div class="eyebrow">Le tue registrazioni</div><h2>Storico</h2><p class="muted">Tutte le registrazioni, dalla più recente.</p><div id="historyList"></div></div></section>
 <section id="settings" class="panel"><div class="card"><div class="eyebrow">Personalizza il diario</div><h2>Impostazioni</h2><label>Data di inizio monitoraggio</label><input id="startDate" type="date"><p class="muted">Il monitoraggio non ha una durata prestabilita: puoi continuare per settimane o mesi, senza perdere lo storico.</p><button class="btn secondary" id="saveSettings">Salva impostazioni</button><hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
  <h3>Backup dei dati</h3><p class="muted">Esporta periodicamente un backup JSON e conservalo. Le registrazioni restano su questo browser e dispositivo.</p><button class="btn secondary" id="exportJson">Esporta backup JSON</button><button class="btn secondary" id="exportCsv">Esporta tabella CSV</button><label>Ripristina da backup JSON</label><input id="importFile" type="file" accept="application/json"><button class="btn secondary" id="importJson">Importa backup</button><button class="btn danger" id="clearData">Cancella tutti i dati</button></div></section>
-<section id="overview" class="panel active"><div class="card"><div class="eyebrow">Il tuo percorso</div><h2>Panoramica</h2><p class="muted" id="periodText">Riepilogo dall'inizio del monitoraggio.</p><div class="grid" id="metrics"></div></div><div class="card"><h3>Ultime registrazioni</h3><div id="recent"></div></div><div class="card"><h3>Un promemoria</h3><p class="muted">Il diario aiuta a osservare l'andamento e a condividere informazioni precise con il medico; non sostituisce una valutazione clinica.</p></div></section>
+<section id="overview" class="panel active">
+ <div class="card"><div class="eyebrow">Oggi · una sola compilazione al giorno</div><h2>La tua giornata</h2><p class="muted" id="dayStatus">Compila il riepilogo di oggi. Potrai modificarlo, senza creare doppioni.</p>
+ <div class="rangehead"><label for="stress">Stress</label><strong id="stressVal">5/10</strong></div><input id="stress" type="range" min="0" max="10" value="5">
+ <div class="rangehead"><label for="sleep">Qualità del sonno</label><strong id="sleepVal">5/10</strong></div><input id="sleep" type="range" min="0" max="10" value="5">
+ <div class="row"><div><label>Farmaco assunto?</label><label class="chip" style="display:block;margin:0"><input type="checkbox" id="kijimea" style="width:auto;min-height:0"> Ho assunto Kijimea</label></div><div><label>Oggi sono ammalato?</label><label class="chip" style="display:block;margin:0"><input type="checkbox" id="illness" style="width:auto;min-height:0"> Sì, sono ammalato</label></div></div>
+ <label>Dose / note sul prodotto (facoltativo)</label><input id="dose" placeholder="Es. 2 capsule, secondo etichetta">
+ <label>Altre note della giornata</label><textarea id="dayNote" placeholder="Attività, lavoro, relax, eventuali malesseri..."></textarea>
+ <button class="btn" id="saveDay">Salva giornata</button></div>
+ <div class="card"><div class="eyebrow">Il tuo percorso</div><h2>Panoramica</h2><p class="muted" id="periodText">Riepilogo dall'inizio del monitoraggio.</p><div class="grid" id="metrics"></div>
+ <div class="avatarbox"><div class="avatar-caption" id="weeklyAvatarCaption">La tua media degli ultimi 7 giorni</div><img id="weeklyAvatar" src="./avatar-1.jpg?v=13" alt="Avatar basato sulla media del gonfiore degli ultimi sette giorni"><p class="muted" id="weeklyAverage" style="text-align:center;margin:5px 0 0">Nessun dato sufficiente: registra i sintomi associati ai pasti o alle evacuazioni.</p></div></div><div class="card"><h3>Ultime registrazioni</h3><div id="recent"></div></div><div class="card"><h3>Un promemoria</h3><p class="muted">Il diario aiuta a osservare l'andamento e a condividere informazioni precise con il medico; non sostituisce una valutazione clinica.</p></div></section>
 </main><footer>Intestino & Benessere · I tuoi dati restano sul dispositivo</footer>
 </div>
 <script>
 const $=id=>document.getElementById(id);
-const today=()=>new Date().toISOString().slice(0,10);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const nowTime=()=>new Date().toTimeString().slice(0,5);
 const KEY='intestino_diario_v3';
 let db=JSON.parse(localStorage.getItem(KEY)||'{"stools":[],"meals":[],"symptoms":[],"days":[],"settings":{"startDate":""}}');
 if(!db.settings)db.settings={startDate:''};
 const save=()=>localStorage.setItem(KEY,JSON.stringify(db));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-function setDefaults(){['stDate','mealDate','dayDate'].forEach(id=>$(id).value=today());['stTime','mealTime'].forEach(id=>$(id).value=nowTime());$('startDate').value=db.settings.startDate||today()}
+function setDefaults(){['stDate','mealDate'].forEach(id=>$(id).value=today());['stTime','mealTime'].forEach(id=>$(id).value=nowTime());$('startDate').value=db.settings.startDate||today()}
 setDefaults();
 const stoolNames=['Grumi duri separati','A forma di salsiccia, grumosa','A forma di salsiccia con crepe','Liscia e morbida, a serpente','Pezzi morbidi dai bordi netti','Pezzi morbidi e sfrangiati','Acquosa, senza parti solide'];
 function stoolSVG(n){
@@ -119,30 +117,32 @@ let selectedBristol=4;
 function renderBristol(){ $('bristol').innerHTML=Array.from({length:7},(_,i)=>i+1).map(n=>`<button class="stool ${n===selectedBristol?'selected':''}" data-bristol="${n}">${stoolSVG(n)}<b>${n}</b><small>${stoolNames[n-1]}</small></button>`).join('');}
 renderBristol();
 $('bristol').addEventListener('click',e=>{const b=e.target.closest('[data-bristol]');if(!b)return;selectedBristol=+b.dataset.bristol;renderBristol()});
-function avatar(){const v=+$('bloat').value;const level=v<=2?1:v<=4?2:v<=7?3:4;$('avatarImage').src='./avatar-'+level+'.jpg?v=12';$('bloatVal').textContent=v+'/10';$('avatarCaption').textContent=v<=2?'Pancia tranquilla':v<=4?'Un po’ di gonfiore':v<=7?'Gonfiore moderato':'Gonfiore intenso';}
+function avatar(){const v=+$('bloat').value;const level=v<=2?1:v<=4?2:v<=7?3:4;$('avatarImage').src='./avatar-'+level+'.jpg?v=13';$('bloatVal').textContent=v+'/10';$('avatarCaption').textContent=v<=2?'Pancia tranquilla':v<=4?'Un po’ di gonfiore':v<=7?'Gonfiore moderato':'Gonfiore intenso';}
 function bindRange(id){$(id).addEventListener('input',()=>$(id+'Val').textContent=$(id).value+'/10')}
-['bloat','gas','pain','reflux','stress','sleep'].forEach(bindRange);$('bloat').addEventListener('input',avatar);avatar();
+['stBloat','stGas','stPain','stReflux','meBloat','meGas','mePain','meReflux','stress','sleep'].forEach(bindRange);
 function add(arr,obj){db[arr].unshift({id:uid(),...obj,created:new Date().toISOString()});save();renderHistory();renderOverview();alert('Registrazione salvata!')}
-$('saveStool').onclick=()=>add('stools',{date:$('stDate').value,time:$('stTime').value,bristol:selectedBristol,urgency:$('urgency').value,cramps:$('cramps').value,incomplete:$('incomplete').checked,mucus:$('mucus').checked,blood:$('blood').checked,note:$('stNote').value});
-$('saveMeal').onclick=async()=>{let photo='';const f=$('mealPhoto').files[0];if(f)photo=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});add('meals',{date:$('mealDate').value,time:$('mealTime').value,type:$('mealType').value,text:$('mealText').value,portion:$('portion').value,note:$('mealNote').value,photo})};
-$('saveSymptoms').onclick=()=>add('symptoms',{date:today(),bloat:+$('bloat').value,gas:+$('gas').value,pain:+$('pain').value,reflux:+$('reflux').value,note:$('symNote').value});
-$('saveDay').onclick=()=>add('days',{date:$('dayDate').value,stress:+$('stress').value,sleep:+$('sleep').value,kijimea:$('kijimea').value,dose:$('dose').value,note:$('dayNote').value});
+$('saveStool').onclick=()=>add('stools',{date:$('stDate').value,time:$('stTime').value,bristol:selectedBristol,urgency:$('urgency').value,cramps:$('cramps').value,incomplete:$('incomplete').checked,mucus:$('mucus').checked,blood:$('blood').checked,bloat:+$('stBloat').value,gas:+$('stGas').value,pain:+$('stPain').value,reflux:+$('stReflux').value,note:$('stNote').value});
+$('saveMeal').onclick=async()=>{let photo='';const f=$('mealPhoto').files[0];if(f)photo=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(f)});add('meals',{date:$('mealDate').value,time:$('mealTime').value,type:$('mealType').value,text:$('mealText').value,portion:$('portion').value,bloat:+$('meBloat').value,gas:+$('meGas').value,pain:+$('mePain').value,reflux:+$('meReflux').value,note:$('mealNote').value,photo})};
+function loadToday(){const d=db.days.find(x=>x.date===today());if(d){$('stress').value=d.stress??5;$('sleep').value=d.sleep??5;$('kijimea').checked=d.kijimea==='si';$('illness').checked=d.illness==='si';$('dose').value=d.dose||'';$('dayNote').value=d.note||'';$('dayStatus').textContent='Giornata già compilata: puoi modificare i dati e salvarli di nuovo.'}else{$('stress').value=5;$('sleep').value=5;$('kijimea').checked=false;$('illness').checked=false;$('dose').value='';$('dayNote').value='';$('dayStatus').textContent='Compila il riepilogo di oggi. Potrai modificarlo, senza creare doppioni.'} $('stressVal').textContent=$('stress').value+'/10';$('sleepVal').textContent=$('sleep').value+'/10'}
+$('saveDay').onclick=()=>{const obj={date:today(),stress:+$('stress').value,sleep:+$('sleep').value,kijimea:$('kijimea').checked?'si':'no',illness:$('illness').checked?'si':'no',dose:$('dose').value,note:$('dayNote').value};const i=db.days.findIndex(x=>x.date===today());if(i>=0)db.days[i]={...db.days[i],...obj,updated:new Date().toISOString()};else db.days.unshift({id:uid(),...obj,created:new Date().toISOString()});save();$('dayStatus').textContent='Giornata salvata. Puoi modificarla in qualsiasi momento oggi.';renderHistory();renderOverview();alert('Giornata salvata!')};
+loadToday();
 $('saveSettings').onclick=()=>{db.settings.startDate=$('startDate').value;save();renderOverview();alert('Impostazioni salvate')};
 function esc(x){return String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function allEntries(){return [...db.stools.map(x=>({...x,kind:'Evacuazione',detail:'Bristol '+x.bristol})),...db.meals.map(x=>({...x,kind:'Pasto',detail:x.type+' · '+x.text})),...db.symptoms.map(x=>({...x,kind:'Sintomi',detail:'Gonfiore '+x.bloat+'/10 · Gas '+x.gas+'/10'})),...db.days.map(x=>({...x,kind:'Giornata',detail:'Stress '+x.stress+'/10 · Sonno '+x.sleep+'/10'}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||''))}
+function allEntries(){return [...db.stools.map(x=>({...x,kind:'Evacuazione',detail:'Bristol '+x.bristol+' · Gonfiore '+(x.bloat??'—')+'/10'})),...db.meals.map(x=>({...x,kind:'Pasto',detail:x.type+' · '+x.text+' · Gonfiore '+(x.bloat??'—')+'/10'})),...db.symptoms.map(x=>({...x,kind:'Sintomi (vecchia registrazione)',detail:'Gonfiore '+x.bloat+'/10 · Gas '+x.gas+'/10'})),...db.days.map(x=>({...x,kind:'Giornata',detail:'Stress '+x.stress+'/10 · Sonno '+x.sleep+'/10 · Malato: '+(x.illness==='si'?'Sì':'No')}))].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.time||'').localeCompare(a.time||''))}
 function renderHistory(){const list=allEntries();$('historyList').innerHTML=list.length?list.map(x=>`<div class="item"><div><b>${esc(x.kind)} · ${esc(x.date)} ${esc(x.time||'')}</b><div class="muted">${esc(x.detail||'')}</div></div><button class="chip" data-del="${x.id}" data-kind="${x.kind}">Elimina</button></div>`).join(''):'<p class="muted">Ancora nessuna registrazione. Inizia dalla sezione Evacuazione, Pasti o Sintomi.</p>'}
-$('historyList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const map={'Evacuazione':'stools','Pasto':'meals','Sintomi':'symptoms','Giornata':'days'};const a=db[map[b.dataset.kind]];db[map[b.dataset.kind]]=a.filter(x=>x.id!==b.dataset.del);save();renderHistory();renderOverview()});
-function renderOverview(){const n=db.stools.length,loose=db.stools.filter(x=>x.bristol>=6).length,avg=arr=>arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1):'—';const bloat=db.symptoms.map(x=>x.bloat),days=db.days.length;const start=db.settings.startDate||today();$('periodText').textContent='Dal '+start+' · nessuna scadenza prevista';$('metrics').innerHTML=[['Evacuazioni',n],['Feci tipo 6–7',n?Math.round(loose/n*100)+'%':'—'],['Gonfiore medio',avg(bloat)+'/10'],['Giornate annotate',days]].map(x=>`<div class="metric"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');$('recent').innerHTML=allEntries().slice(0,5).map(x=>`<div class="item"><div><b>${esc(x.kind)} · ${esc(x.date)}</b><div class="muted">${esc(x.detail)}</div></div></div>`).join('')||'<p class="muted">Le tue registrazioni compariranno qui.</p>'}
+$('historyList').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;const kind=b.dataset.kind;const map={'Evacuazione':'stools','Pasto':'meals','Sintomi (vecchia registrazione)':'symptoms','Giornata':'days'};const a=db[map[kind]];db[map[kind]]=a.filter(x=>x.id!==b.dataset.del);save();renderHistory();renderOverview()});
+function renderOverview(){const n=db.stools.length,loose=db.stools.filter(x=>x.bristol>=6).length,avg=arr=>arr.length?(arr.reduce((a,b)=>a+b,0)/arr.length).toFixed(1):'—';const start=db.settings.startDate||today();$('periodText').textContent='Dal '+start+' · nessuna scadenza prevista';const symptomEntries=[...db.stools,...db.meals].filter(x=>x.date&&x.bloat!==undefined);const cutoff=new Date();cutoff.setHours(0,0,0,0);cutoff.setDate(cutoff.getDate()-6);const recentSymptoms=symptomEntries.filter(x=>new Date(x.date+'T00:00:00')>=cutoff);const legacy=db.symptoms.filter(x=>x.date&&x.bloat!==undefined&&new Date(x.date+'T00:00:00')>=cutoff);const values=[...recentSymptoms.map(x=>+x.bloat),...legacy.map(x=>+x.bloat)].filter(Number.isFinite);const weekly=values.length?values.reduce((a,b)=>a+b,0)/values.length:null;const level=weekly===null?1:weekly<=2?1:weekly<=4?2:weekly<=7?3:4;$('weeklyAvatar').src='./avatar-'+level+'.jpg?v=13';$('weeklyAvatarCaption').textContent=weekly===null?'Avatar in attesa delle prime registrazioni':weekly<=2?'Pancia mediamente tranquilla':weekly<=4?'Gonfiore medio lieve':weekly<=7?'Gonfiore medio moderato':'Gonfiore medio intenso';$('weeklyAverage').textContent=weekly===null?'Registra i sintomi associati ai pasti o alle evacuazioni.':'Media gonfiore ultimi 7 giorni: '+weekly.toFixed(1)+'/10 · '+values.length+' rilevazioni';const days=db.days.length;$('metrics').innerHTML=[['Evacuazioni',n],['Feci tipo 6–7',n?Math.round(loose/n*100)+'%':'—'],['Gonfiore medio · 7 giorni',weekly===null?'—':weekly.toFixed(1)+'/10'],['Giornate annotate',days]].map(x=>`<div class="metric"><b>${x[1]}</b><span>${x[0]}</span></div>`).join('');$('recent').innerHTML=allEntries().slice(0,5).map(x=>`<div class="item"><div><b>${esc(x.kind)} · ${esc(x.date)}</b><div class="muted">${esc(x.detail)}</div></div></div>`).join('')||'<p class="muted">Le tue registrazioni compariranno qui.</p>'}
+
 function download(name,content,type){const a=document.createElement('a');const u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
 $('exportJson').onclick=()=>download('diario-intestino-backup.json',JSON.stringify(db,null,2),'application/json');
 $('exportCsv').onclick=()=>{const rows=[['tipo','data','ora','dettaglio','note']];allEntries().forEach(x=>rows.push([x.kind,x.date,x.time||'',x.detail||'',x.note||'']));download('diario-intestino.csv',rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(';')).join('\n'),'text/csv;charset=utf-8')};
-$('importJson').onclick=()=>{const f=$('importFile').files[0];if(!f)return alert('Scegli prima un file JSON');const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.stools||!d.meals||!d.symptoms||!d.days)throw 0;db=d;save();setDefaults();renderHistory();renderOverview();alert('Backup ripristinato')}catch(e){alert('File non valido')}};r.readAsText(f)};
-$('clearData').onclick=()=>{if(confirm('Vuoi cancellare tutte le registrazioni? Esporta prima un backup se vuoi conservarle.')){db={stools:[],meals:[],symptoms:[],days:[],settings:{startDate:today()}};save();renderHistory();renderOverview();setDefaults()}};
-$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='history')renderHistory();if(b.dataset.tab==='overview')renderOverview()});
+$('importJson').onclick=()=>{const f=$('importFile').files[0];if(!f)return alert('Scegli prima un file JSON');const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!d.stools||!d.meals||!d.symptoms||!d.days)throw 0;db=d;save();setDefaults();loadToday();renderHistory();renderOverview();alert('Backup ripristinato')}catch(e){alert('File non valido')}};r.readAsText(f)};
+$('clearData').onclick=()=>{if(confirm('Vuoi cancellare tutte le registrazioni? Esporta prima un backup se vuoi conservarle.')){db={stools:[],meals:[],symptoms:[],days:[],settings:{startDate:today()}};save();renderHistory();renderOverview();setDefaults();loadToday()}};
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(!b)return;document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='history')renderHistory();if(b.dataset.tab==='overview'){loadToday();renderOverview()}});
 renderHistory();renderOverview();
 // All'apertura si parte sempre dalla Panoramica, lasciata in fondo al menu come richiesto.
 document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.tab==='overview'));
-document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='overview'));
+document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id==='overview'));loadToday();
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
