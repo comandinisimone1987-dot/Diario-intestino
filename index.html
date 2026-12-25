@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Diario Intestino">
-<link rel="manifest" href="./manifest.webmanifest?v=11">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=11">
-<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=11">
+<link rel="manifest" href="./manifest.webmanifest?v=12">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=12">
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=12">
 <title>Intestino — Diario & Benessere</title>
 <style>
 :root{--bg:#f1f5f1;--card:#fff;--ink:#172b25;--muted:#718078;--line:#e2ebe4;--green:#176b53;--green2:#e5f3eb;--orange:#b96b35;--red:#b94b4b;--shadow:0 10px 28px rgba(24,62,47,.075)}
@@ -119,7 +119,7 @@ let selectedBristol=4;
 function renderBristol(){ $('bristol').innerHTML=Array.from({length:7},(_,i)=>i+1).map(n=>`<button class="stool ${n===selectedBristol?'selected':''}" data-bristol="${n}">${stoolSVG(n)}<b>${n}</b><small>${stoolNames[n-1]}</small></button>`).join('');}
 renderBristol();
 $('bristol').addEventListener('click',e=>{const b=e.target.closest('[data-bristol]');if(!b)return;selectedBristol=+b.dataset.bristol;renderBristol()});
-function avatar(){const v=+$('bloat').value;const level=v<=2?1:v<=4?2:v<=7?3:4;$('avatarImage').src='./avatar-'+level+'.jpg';$('bloatVal').textContent=v+'/10';$('avatarCaption').textContent=v<=2?'Pancia tranquilla':v<=4?'Un po’ di gonfiore':v<=7?'Gonfiore moderato':'Gonfiore intenso';}
+function avatar(){const v=+$('bloat').value;const level=v<=2?1:v<=4?2:v<=7?3:4;$('avatarImage').src='./avatar-'+level+'.jpg?v=12';$('bloatVal').textContent=v+'/10';$('avatarCaption').textContent=v<=2?'Pancia tranquilla':v<=4?'Un po’ di gonfiore':v<=7?'Gonfiore moderato':'Gonfiore intenso';}
 function bindRange(id){$(id).addEventListener('input',()=>$(id+'Val').textContent=$(id).value+'/10')}
 ['bloat','gas','pain','reflux','stress','sleep'].forEach(bindRange);$('bloat').addEventListener('input',avatar);avatar();
 function add(arr,obj){db[arr].unshift({id:uid(),...obj,created:new Date().toISOString()});save();renderHistory();renderOverview();alert('Registrazione salvata!')}
